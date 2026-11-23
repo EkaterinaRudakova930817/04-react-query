@@ -1,5 +1,6 @@
 import { useEffect } from "react";
-import type { Movie } from "../../services/movieService";
+import { createPortal } from "react-dom";
+import type { Movie } from "../../types/movie";
 import css from "./MovieModal.module.css";
 
 interface MovieModalProps {
@@ -24,7 +25,7 @@ export default function MovieModal({ movie, onClose }: MovieModalProps) {
     };
   }, [onClose]);
 
-  return (
+  return createPortal(
     <div className={css.backdrop} role="presentation" onClick={onClose}>
       <div
         className={css.modal}
@@ -39,10 +40,10 @@ export default function MovieModal({ movie, onClose }: MovieModalProps) {
 
         <h2 className={css.title}>{movie.title}</h2>
 
-        {movie.poster_path && (
+        {movie.backdrop_path && (
           <img
             className={css.poster}
-            src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
+            src={`https://image.tmdb.org/t/p/w500${movie.backdrop_path}`}
             alt={movie.title}
           />
         )}
@@ -56,5 +57,5 @@ export default function MovieModal({ movie, onClose }: MovieModalProps) {
         <p className={css.info}>Rating: {movie.vote_average.toFixed(1)}</p>
       </div>
     </div>
-  );
+  , document.body);
 }

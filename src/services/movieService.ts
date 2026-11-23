@@ -1,3 +1,4 @@
+import type { Movie } from "../types/movie";
 import axios from "axios";
 
 const API_URL = "https://api.themoviedb.org/3";
@@ -9,14 +10,6 @@ const api = axios.create({
   },
 });
 
-export interface Movie {
-  id: number;
-  title: string;
-  overview: string;
-  poster_path: string | null;
-  release_date: string;
-  vote_average: number;
-}
 
 interface MoviesResponse {
   results: Movie[];
