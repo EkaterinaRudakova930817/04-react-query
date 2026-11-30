@@ -10,22 +10,23 @@ const api = axios.create({
   },
 });
 
-
 interface MoviesResponse {
   results: Movie[];
   total_pages: number;
 }
 
 export async function fetchMovies(
-  query: string
-): Promise<Movie[]> {
+  query: string,
+  page: number = 1
+): Promise<MoviesResponse> {
   const response = await api.get<MoviesResponse>("/search/movie", {
     params: {
       query,
+      page,
       language: "en-US",
       include_adult: false,
     },
   });
 
-  return response.data.results;
+  return response.data;
 }
